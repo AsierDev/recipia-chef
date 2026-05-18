@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // ============================================================
+  // Recipia Chef — OpenCode Configuration
+  // ============================================================
+  // Instructions: reglas del proyecto cargadas en cada sesión
+  "instructions": [
+    "docs/rules/nextjs-patterns.md",
+    "docs/rules/styling.md",
+    "docs/rules/supabase.md"
+  ],
+
+  // ============================================================
+  // Permissions: heredados de configuración previa de Claude
+  // ============================================================
+  "permission": {
+    // Bash: comandos permitidos directamente, el resto preguntan
+    "bash": {
+      "npx supabase *": "allow",
+      "npm run lint": "allow",
+      "npm run typecheck": "allow",
+      "npm run build": "allow",
+      "npm run dev": "allow",
+      "*": "ask"
+    }
+  },
+
+  // ============================================================
+  // Skills: el loader de opencode escanea automáticamente
+  // ~/.claude/skills/ y ~/.agents/skills/ — no se necesita
+  // config adicional para las skills globales existentes.
+  // ============================================================
+  "skills": {
+    "paths": []
+  },
+
+  // ============================================================
+  // MCP: Model Context Protocol servers
+  // Supabase MCP queda limitado a este proyecto con project_ref.
+  // Autenticacion: ejecutar `opencode mcp auth supabase` una vez.
+  // Para modo solo lectura, anadir `&read_only=true` a la URL.
+  // ============================================================
+  "mcp": {
+    "supabase": {
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp?project_ref=ciutufflrbwtrunzbdok",
+      "enabled": true
+    }
+  }
+}
