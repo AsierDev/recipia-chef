@@ -35,7 +35,35 @@ export async function proxy(request: NextRequest) {
 
   // IMPORTANT: Use getUser() to securely validate the token
   // Do not use getSession() as it doesn't revalidate the token
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { pathname } = request.nextUrl;
+
+  // Auth pages: redirect authenticated users away from login/register/etc
+  const authPages = ["/login", "/registro", "/recuperar", "/reset-password"];
+  if (user && authPages.includes(pathname)) {
+    const redirectResponse = NextResponse.redirect(new URL("/", request.url));
+    // Copy cookies from the supabase response to the redirect
+    for (const cookie of supabaseResponse.cookies.getAll()) {
+      redirectResponse.cookies.set(cookie.name, cookie.value);
+    }
+    return redirectResponse;
+  }
+
+  // Protected pages: redirect unauthenticated users to login
+  const protectedPages = ["/nueva-receta", "/perfil"];
+  if (!user && protectedPages.some((p) => pathname.startsWith(p))) {
+    const redirectResponse = NextResponse.redirect(
+      new URL("/login", request.url),
+    );
+    // Copy cookies from the supabase response to the redirect
+    for (const cookie of supabaseResponse.cookies.getAll()) {
+      redirectResponse.cookies.set(cookie.name, cookie.value);
+    }
+    return redirectResponse;
+  }
 
   return supabaseResponse;
 }
