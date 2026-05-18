@@ -5,7 +5,7 @@ import {
   type LucideIcon,
   PlusCircle,
   Search,
-  Sparkles,
+  // Sparkles,  // TODO: Phase 3 — uncomment with /ia link
   User,
 } from "lucide-react";
 import Link from "next/link";
@@ -23,7 +23,8 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/explorar", label: "Explorar", icon: Search },
   { href: "/nueva-receta", label: "Crear", icon: PlusCircle, isCreate: true },
-  { href: "/ia", label: "IA", icon: Sparkles },
+  // TODO: Phase 3 — Descomentar cuando /ia esté implementado
+  // { href: "/ia", label: "IA", icon: Sparkles },
   { href: "/perfil", label: "Perfil", icon: User },
 ];
 
